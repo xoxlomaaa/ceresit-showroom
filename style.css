@@ -415,6 +415,11 @@ dialog input[aria-invalid=true]:not([type=checkbox]) { border-color: var(--ruby)
 #output b,#output strong { color: var(--ink); text-align: right; font-weight: 610; }
 #output strong { font-size: 23px; line-height: 1.2; letter-spacing: -.035em; }
 #rate { font-size: 13px; }
+#calculator .calc-actions { position: static; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 0; }
+#calculator .calc-actions button { padding-inline: 10px; text-align: center; }
+@media (max-width: 365px) {
+  #calculator .calc-actions button { font-size: 13px; }
+}
 #export .actions { margin-top: 9px; }
 #export .actions > * { flex: 1; }
 .saved-row .can { height: 68px; }
@@ -425,10 +430,6 @@ dialog input[aria-invalid=true]:not([type=checkbox]) { border-color: var(--ruby)
 .policy a,[data-doc] { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: #a3a39e; text-align: left; }
 .policy a { color: var(--ruby); }
 #request-form { gap: 13px; }
-#request-contact > p:first-child { margin-top: 18px; }
-#request-contact .actions { flex-wrap: wrap; }
-#request-contact .actions a { flex: 1 1 auto; text-align: center; }
-#request-contact .muted { margin-top: 12px; }
 #request-products { max-height: 145px; overflow: auto; padding: 10px 0 12px; margin: 4px 0 0; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 #request-products > div { grid-template-columns: 60px 1fr; gap: 12px; }
 #request-products > div + div { margin-top: 12px; }
@@ -445,7 +446,7 @@ dialog input[aria-invalid=true]:not([type=checkbox]) { border-color: var(--ruby)
 .agreements input:checked,.agreements input[aria-invalid=true] { border-color: var(--ruby); }
 .agreements input:checked { background: var(--ruby); }
 .agreements input:checked::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
-#request-form .local-only { font-size: 12px; text-align: center; }
+#request-form :is(.local-only,.pages-only) { font-size: 12px; text-align: center; }
 @media (hover:hover) and (pointer:fine) {
   dialog .round:hover,.stepper button:hover { background: #e8e8e5; }
   .expanded #expand:hover .icon,dialog .round:hover .icon { transform: rotate(90deg); }
@@ -524,9 +525,3 @@ footer a:hover,footer button:hover { color: #ffb4ce; }
   html { scroll-behavior: auto; }
   *,*::before,*::after,dialog::backdrop { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
-
-
-
-
-
-

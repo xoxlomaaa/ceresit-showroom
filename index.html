@@ -119,7 +119,7 @@
       <div>
         <h2 id="consult-title">Нужна консультация?</h2>
         <p>Поможем выбрать покрытие, уточним расход и стоимость. Заколеруем материал и согласуем удобную дату доставки.</p>
-        <button class="primary" data-request>Получить консультацию</button>
+        <button class="primary" data-request>Оставить заявку</button>
       </div>
       <img src="assets/samples.webp" srcset="assets/samples-800.webp 800w, assets/samples-1120.webp 1120w, assets/samples.webp 1200w" sizes="(max-width: 760px) 94vw, 46vw" width="1200" height="800" loading="lazy" alt="Веер образцов декоративных покрытий и кельма">
     </section>
@@ -156,6 +156,7 @@
       <div class="foot-base">
         <span>© Ceresit Shop</span>
         <button data-doc="privacy">Политика конфиденциальности</button>
+        <button data-doc="consent">Согласие на обработку данных</button>
       </div>
     </div>
   </footer>
@@ -183,25 +184,20 @@
     </form>
     <div id="output" aria-live="polite"></div>
     <p class="muted" id="rate"></p>
-    <button class="primary wide" id="want">Сохранить расчёт</button></div></dialog>
+    <div class="actions calc-actions">
+      <button class="primary" id="request-quote">Оставить заявку</button>
+      <button class="secondary" id="want">Сохранить расчёт</button>
+    </div></div></dialog>
   <dialog id="saved" aria-labelledby="saved-title"><button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><div class="sheet"><h2 id="saved-title">Моя подборка</h2>
     <div id="saved-items"></div>
-    <div id="export"><button class="primary wide" data-request>Обсудить подборку</button>
+    <div id="export"><button class="primary wide" data-request>Оставить заявку по подборке</button>
       <div class="actions"><button class="secondary" id="copy">Скопировать</button><a class="secondary" id="download" download="Ceresit Shop — подборка.txt">Скачать</a></div>
       <p role="status" id="status"></p><textarea id="draft" aria-label="Подборка" readonly hidden></textarea>
     </div></div></dialog>
   <dialog id="request" aria-labelledby="request-title">
     <button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     <div class="sheet">
-      <h2 id="request-title">Связаться с магазином</h2>
-      <div id="request-contact" hidden>
-        <p>Свяжитесь с магазином в Подольске. Подборку можно приложить к письму.</p>
-        <div class="actions">
-          <a class="primary" id="request-email" href="mailto:podolsk@ceresitshop.ru">Подготовить письмо</a>
-          <a class="secondary" href="tel:+74955405640">Позвонить</a>
-        </div>
-        <p class="muted">+7 (495) 540-56-40 · ежедневно с 08:00 до 19:00</p>
-      </div>
+      <h2 id="request-title">Оставить заявку</h2>
       <form id="request-form" novalidate>
         <div id="request-products"></div>
         <label>Ваше имя<input name="name" required autocomplete="given-name" maxlength="60" placeholder="Как к вам обращаться" aria-describedby="name-error"></label>
@@ -215,6 +211,7 @@
         </div>
         <p class="error" id="agreements-error" hidden></p>
         <button class="primary" type="submit">Отправить заявку</button>
+        <p class="muted pages-only" hidden>Демо на GitHub Pages. Заявка не отправляется.</p>
         <p class="muted local-only">Тестовый режим. Заявка сохранится только на этом компьютере.</p>
       </form>
       <p id="request-status" role="status"></p>
@@ -223,9 +220,15 @@
   <dialog id="privacy" aria-labelledby="privacy-title"><button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     <div class="sheet policy">
       <h2 id="privacy-title">Политика конфиденциальности</h2>
-      <p>Для примерки покрытия, расчёта и сохранения подборки регистрация не нужна. Подборка остаётся в открытой вкладке до перезагрузки.</p>
-      <p>Кнопка «Подготовить письмо» откроет черновик в вашем почтовом приложении. Вы сами решаете, что в него добавить и когда отправить.</p>
-      <p>Сайт размещён на GitHub Pages. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">Как GitHub обрабатывает данные посетителей</a>.</p>
+      <p>Примерочной можно пользоваться без регистрации и без передачи контактных данных. Подборка хранится в текущей вкладке до её перезагрузки.</p>
+      <p class="pages-only" hidden>На GitHub Pages форма служит для демонстрации. Имя, телефон, комментарий и выбранные материалы из неё никуда не передаются.</p>
+      <h3>Данные заявки</h3>
+      <p>При отправке формы вы передаёте имя, телефон, комментарий, выбранные покрытия, оттенки и расчёты. Сохраняются также номер и дата обращения и подтверждение согласия.</p>
+      <h3>Цель и хранение</h3>
+      <p>Магазин Ceresit Shop в Подольске использует данные для ответа на запрос, уточнения расхода, колеровки и доставки. Доступ к обращениям получают сотрудники, которые их обрабатывают. Срок хранения ограничен целью обращения.</p>
+      <p class="local-only">В локальной версии данные остаются на компьютере, где запущен сервер примерочной. Менеджер их не получает.</p>
+      <h3>Ваши права</h3>
+      <p>Чтобы уточнить, исправить или удалить данные либо отозвать согласие, напишите на <a href="mailto:podolsk@ceresitshop.ru">podolsk@ceresitshop.ru</a> с указанием даты обращения.</p>
     </div>
   </dialog>
   <dialog id="consent" aria-labelledby="consent-title"><button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
@@ -239,11 +242,3 @@
   </dialog>
 </body>
 </html>
-
-
-
-
-
-
-
-

@@ -16,7 +16,7 @@ let keyboard = false;
 let category = 'paint';
 let quote;
 let layers = 2;
-const pagesVersion = document.documentElement.dataset.hosting === 'pages';
+const pagesDemo = document.documentElement.dataset.hosting === 'pages';
 const localPreview = ['127.0.0.1','localhost',''].includes(location.hostname);
 let shortlist = [];
 let download;
@@ -279,6 +279,7 @@ function updateQuote() {
   const paint = item.type === 'paint';
   mark('layers', String(layers));
   $('#want').disabled = !valid;
+  $('#request-quote').disabled = !valid;
   $('#area-error').hidden = valid;
   field.setAttribute('aria-invalid', String(!valid));
   $('#output').hidden = !valid;
@@ -427,6 +428,11 @@ $('#want').onclick = () => {
     openSheet('saved');
   });
 };
+$('#request-quote').onclick = () => {
+  if (!quote) return;
+  const entry = { ...state, product: current().id, key: selectionKey(), quote };
+  closeSheet(calculator, () => openRequest(false, entry));
+};
 $('#copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText($('#draft').value);
@@ -486,40 +492,23 @@ const submit = requestForm.querySelector('[type=submit]');
 const requestStatus = $('#request-status');
 let requestItems = [];
 let requestId;
-for (const note of all('.local-only')) note.hidden = !localPreview;
+for (const note of all('.local-only')) note.hidden = !localPreview || pagesDemo;
+for (const note of all('.pages-only')) note.hidden = !pagesDemo;
 
-function openRequest(fromSaved = $('#saved').open) {
+function openRequest(fromSaved = $('#saved').open, calculated = null) {
   if ($('#saved').open) return closeSheet($('#saved'), () => openRequest(true));
   if (submit.disabled) return openSheet('request');
   const active = { ...state, product: current().id, key: selectionKey(), quote: '' };
-  const list = fromSaved || shortlist.some(item => item.key === active.key) ? shortlist : [active, ...shortlist];
+  const list = calculated ? [calculated] : fromSaved || shortlist.some(item => item.key === active.key) ? shortlist : [active, ...shortlist];
   requestItems = list.map(entry => [
     nameOf(products[entry.product]), tones[entry.shade].label, ROOM_SCENES[entry.room].label,
     lighting(entry.light), entry.quote
   ].filter(Boolean).join(' · '));
-  if (pagesVersion) {
-    const subject = 'Консультация по покрытиям Ceresit Shop';
-    const intro = 'Здравствуйте! Хочу уточнить наличие, стоимость и колеровку этих покрытий.';
-    const entries = [];
-    for (const item of requestItems) {
-      const body = [intro, ...entries, item].join('\n\n');
-      if (encodeURIComponent(body).length > 1550) break;
-      entries.push(item);
-    }
-    const rest = entries.length < requestItems.length ? '\n\nОстальные позиции добавлю из подборки.' : '';
-    const body = [intro, ...entries].join('\n\n') + rest;
-    $('#request-email').href = 'mailto:podolsk@ceresitshop.ru?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    requestForm.hidden = true;
-    $('#request-contact').hidden = false;
-    openSheet('request');
-    return;
-  }
   $('#request-products').innerHTML = list.map(entry =>
     '<div>' + packShot(products[entry.product]) + '<p><b>' + nameOf(products[entry.product]) +
     '</b>' + tones[entry.shade].label + ' · ' + ROOM_SCENES[entry.room].label + ', ' + lighting(entry.light) +
     (entry.quote ? '<br>' + entry.quote : '') + '</p></div>').join('');
   requestStatus.textContent = '';
-  $('#request-contact').hidden = true;
   requestForm.hidden = false;
   fields.privacy.checked = fields.consent.checked = false;
   for (const error of all('#request-form .error')) error.hidden = true;
@@ -565,6 +554,12 @@ requestForm.onsubmit = async event => {
   }
   const first = requestForm.querySelector('[aria-invalid=true]');
   if (first) return first.focus();
+  if (pagesDemo) {
+    requestForm.hidden = true;
+    requestForm.reset();
+    requestStatus.textContent = 'Поля заполнены верно. В демонстрационной версии заявка не отправляется.';
+    return;
+  }
   const id = requestId;
   for (const field of fields) field.disabled = true;
   requestStatus.textContent = 'Сохраняем заявку…';
@@ -603,5 +598,3 @@ if ('IntersectionObserver' in window && !reduced.matches) {
   for (const block of all('[data-enter]')) enterObserver.observe(block);
   document.addEventListener('focusin', event => event.target.closest('.entered')?.classList.remove('entered'));
 }
-
-
