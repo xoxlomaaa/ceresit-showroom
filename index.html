@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru" data-hosting="pages">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Примерочная покрытий · Ceresit Shop</title>
+  <meta name="description" content="Подберите цвет и фактуру стен для дома. Сравните краски и штукатурки и рассчитайте расход на свою площадь.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/Onest-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="materials.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="app.js"></script>
+  <style>.decor-can{filter:url(#solid-can)}</style>
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4Z"/></symbol>
+    <filter id="solid-can" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0 0.25 0.55 0.82 1"/></feComponentTransfer>
+    </filter>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+    <symbol id="i-room" viewBox="0 0 24 24"><path d="M4 12V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4M5 18v2m14-2v2M6 14h12v-2a2 2 0 1 1 4 0v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 1 1 4 0Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+  </svg>
+  <header id="top">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Ceresit Shop"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 119.8 49.8">
+		<path d="M20.8,26.1A14.57,14.57,0,0,1,14,27.6c-8.2,0-14-5.3-14-13.3C.1,5.2,7.5,1,13.9,1a12.88,12.88,0,0,1,6.9,1.9v8.8A7.31,7.31,0,0,0,15.2,9c-4.5,0-5.6,3.2-5.6,5.5,0,3.8,3,5,5.6,5a8.38,8.38,0,0,0,5.6-2.3Z"/>
+		<path d="M29.7,19.9c0,1.5.8,3.3,2.8,3.3a2.28,2.28,0,0,0,2.4-1.5h7.2c-1.2,3.5-4.4,6-10,6-6.9,0-9.8-4.5-9.8-9.5,0-5.6,3.9-9.4,10.1-9.4,9,0,10.2,7.4,10.1,11.1Zm5.4-3.6a2.74,2.74,0,0,0-2.6-3c-1.7,0-2.6,1.6-2.7,3Z"/>
+		<path d="M44.5,9.6h7.8v2.3a6.14,6.14,0,0,1,5.5-2.8v7a3.45,3.45,0,0,0-1.8-.5c-2.3,0-3.5,2.1-3.5,4.4v6.9h-8Z"/>
+		<path d="M65.7,19.9c0,1.5.8,3.3,2.8,3.3a2.28,2.28,0,0,0,2.4-1.5h7.2c-1.2,3.5-4.4,6-10,6-6.9,0-9.8-4.5-9.8-9.5,0-5.6,3.9-9.4,10.1-9.4,9,0,10.2,7.4,10.1,11.1Zm5.4-3.6a2.74,2.74,0,0,0-2.6-3c-1.7,0-2.6,1.6-2.7,3Z"/>
+		<path d="M81.3,21.2a7.49,7.49,0,0,0,4.1,1.4c1.8,0,1.8-.9,1.8-1,0-.6-.3-1.1-1.9-1.4-3.5-.6-5.5-1.9-5.5-5.2s2.4-6.2,7.9-6.2a14.77,14.77,0,0,1,6.8,1.6l-1.9,4a6.72,6.72,0,0,0-3.5-1.1c-1.8,0-1.9,1-1.9,1.3,0,1.2,1.5,1.3,2.9,1.5,4.1.6,4.7,3.2,4.7,5.3,0,1.3-.3,6.3-8.4,6.3a11.78,11.78,0,0,1-7-1.8Z"/>
+		<path d="M101.1,0a4.33,4.33,0,0,1,4.5,4,4.53,4.53,0,0,1-9,0A4.27,4.27,0,0,1,101.1,0Zm4,9.6V27H97V9.6Z"/>
+		<path d="M108.7,15.6h-2.3v-6h2.3V4.3h8.1V9.6h3v6h-3V26.9h-8.1Z"/>
+		<path d="M61.4,39.2a1.08,1.08,0,0,0-1-.8s-.7,0-.7.6.4.7,1.2,1a7,7,0,0,1,1.7.9,2.28,2.28,0,0,1,1,2,3,3,0,0,1-3.2,3,3.14,3.14,0,0,1-3-2.2l1.7-.8A1.43,1.43,0,0,0,60.5,44a.94.94,0,0,0,1-1c0-.5-.2-.8-.9-1.1a9.15,9.15,0,0,1-1.7-.9,1.87,1.87,0,0,1-1-1.9,2.49,2.49,0,0,1,2.7-2.6,2.6,2.6,0,0,1,2.5,1.7Z"/>
+		<path d="M65.4,31h2v6.6a3.31,3.31,0,0,1,2.4-1,2.85,2.85,0,0,1,2.6,1.2,3.88,3.88,0,0,1,.6,2.4v5.4H71V40.4a2,2,0,0,0-.4-1.5,1.35,1.35,0,0,0-1.2-.5,1.61,1.61,0,0,0-1.5.8,4,4,0,0,0-.4,2.2v4.2h-2V31Z"/>
+		<path d="M84.3,41.2a4.49,4.49,0,0,1-4.7,4.6,4.55,4.55,0,0,1-4.7-4.6,4.7,4.7,0,0,1,9.4,0Zm-2.1,0a2.61,2.61,0,1,0-5.2,0,2.61,2.61,0,1,0,5.2,0Z"/>
+		<path d="M88.3,37.8A3.45,3.45,0,0,1,91,36.6a4.27,4.27,0,0,1,4.2,4.6A4.48,4.48,0,0,1,91,45.9a3.67,3.67,0,0,1-2.7-1.3v5.2h-2v-13h2Zm-.1,3.4a2.47,2.47,0,1,0,4.9,0,2.47,2.47,0,1,0-4.9,0Z"/>
+		<path d="M98.6,43.2a1.3,1.3,0,1,1-1.3,1.3A1.32,1.32,0,0,1,98.6,43.2Z"/>
+		<path d="M102.4,36.8h2v.8a2.65,2.65,0,0,1,2.1-1,3.32,3.32,0,0,1,1.6.5l-.9,1.8a1.86,1.86,0,0,0-1.1-.4,1.51,1.51,0,0,0-1.3.7,3.66,3.66,0,0,0-.4,1.8v4.6h-2Z"/>
+		<path d="M111.3,36.8v5a2.4,2.4,0,0,0,.4,1.6,1.49,1.49,0,0,0,1.3.6,1.38,1.38,0,0,0,1.3-.6,2.28,2.28,0,0,0,.4-1.6v-5h2v5.1a4,4,0,0,1-.9,2.9,3.81,3.81,0,0,1-2.9,1.1,4,4,0,0,1-2.8-1.1,3.52,3.52,0,0,1-.9-2.9V36.8Z"/>
+	</svg></a>
+      <nav><a href="#studio">Примерочная</a><a href="#materials">Материалы</a></nav>
+      <button class="collection" id="collection"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg> Подборка <b id="count">0</b></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="main-title">
+      <img src="assets/intro.webp" srcset="assets/intro-800.webp 800w, assets/intro-1120.webp 1120w, assets/intro.webp 1536w" sizes="(max-width: 760px) 94vw, (min-width: 1530px) 1058px, 70vw" width="1536" height="1024" alt="Гостиная с оливковыми стенами в солнечном свете" fetchpriority="high">
+      <div data-enter="intro">
+        <h1 id="main-title">Как будут выглядеть<br>ваши стены?</h1>
+        <p>Примерьте краску или штукатурку в четырёх комнатах при дневном и вечернем свете. Введите площадь стен, и калькулятор покажет расход и примерную стоимость.</p>
+        <a class="primary" href="#studio">Примерить покрытие</a>
+      </div>
+    </section>
+    <section id="studio" aria-labelledby="studio-heading">
+      <h2 id="studio-heading" data-enter>Примерьте цвет и фактуру</h2>
+      <div class="studio">
+        <div class="visual">
+          <div class="scene" id="scene">
+            <div class="view">
+              <canvas id="scene-canvas" width="1536" height="1024" role="img"></canvas>
+              <canvas id="previous" width="1536" height="1024" aria-hidden="true"></canvas>
+              <canvas id="original" width="1536" height="1024" aria-hidden="true" hidden></canvas>
+            </div>
+            <div class="comparison" hidden>
+              <span class="divider"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></span>
+              <input aria-label="Граница исходной и выбранной стены" type="range" min="0" max="100" value="50" id="split">
+            </div>
+            <div class="switch lights" role="group" aria-label="Свет">
+              <button data-light="day"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>День</button>
+              <button data-light="night"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>Вечер</button>
+            </div>
+            <button class="round" id="expand" aria-label="Развернуть интерьер" title="Развернуть интерьер"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+            <button id="compare" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M8 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3m8-14h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3"/></svg><span>Сравнить</span></button>
+            <button id="zoom" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg><span>Вблизи</span></button>
+            <div id="scene-error" role="alert" hidden>Не удалось открыть интерьер. <button id="retry">Повторить</button></div>
+          </div>
+          <div class="rooms" role="group" aria-label="Комната" id="rooms" data-enter></div>
+        </div>
+        <div class="tools">
+          <div class="switch modes" data-enter role="group" aria-label="Вид покрытия">
+            <button data-mode="decor">Декор</button><button data-mode="paint">Краски</button><button data-mode="plaster">Штукатурки</button>
+          </div>
+          <div id="effects" role="group" aria-label="Фактуры"></div>
+          <div id="choices" role="group" aria-label="Выберите материал" hidden></div>
+          <div class="tone">
+            <div class="tone-line"><span>Оттенок</span><strong id="shade-name"></strong></div>
+            <div id="shades" role="group" aria-label="Оттенки"></div>
+          </div>
+          <div id="product" data-enter aria-live="polite"></div>
+          <div class="actions">
+            <button id="estimate" class="primary"><svg class="icon" aria-hidden="true"><use href="#i-calc"/></svg>Рассчитать расход</button>
+            <button id="save" class="secondary"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span>Сохранить</span></button>
+          </div>
+        </div>
+      </div>
+      <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Экран передаёт цвет и рельеф приблизительно. Проверьте оттенок на выкрасе при своём освещении.</p>
+    </section>
+    <section id="materials">
+      <div class="heading" data-enter>
+        <h2>Материалы</h2>
+        <div class="switch filters" role="group" aria-label="Категории">
+        <button data-filter="paint">Краски</button><button data-filter="plaster">Штукатурки</button><button data-filter="decor">Декор</button>
+      </div>
+      </div>
+      <div id="catalog" data-enter></div>
+    </section>
+    <section id="consult" data-enter aria-labelledby="consult-title">
+      <div>
+        <h2 id="consult-title">Нужна консультация?</h2>
+        <p>Поможем выбрать покрытие, уточним расход и стоимость. Заколеруем материал и согласуем удобную дату доставки.</p>
+        <button class="primary" data-request>Получить консультацию</button>
+      </div>
+      <img src="assets/samples.webp" srcset="assets/samples-800.webp 800w, assets/samples-1120.webp 1120w, assets/samples.webp 1200w" sizes="(max-width: 760px) 94vw, 46vw" width="1200" height="800" loading="lazy" alt="Веер образцов декоративных покрытий и кельма">
+    </section>
+  </main>
+  <footer id="contacts">
+    <div class="wrap">
+      <div class="foot-main" data-enter>
+        <div class="foot-brand" role="img" aria-label="Ceresit Shop"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 119.8 49.8">
+		<path d="M20.8,26.1A14.57,14.57,0,0,1,14,27.6c-8.2,0-14-5.3-14-13.3C.1,5.2,7.5,1,13.9,1a12.88,12.88,0,0,1,6.9,1.9v8.8A7.31,7.31,0,0,0,15.2,9c-4.5,0-5.6,3.2-5.6,5.5,0,3.8,3,5,5.6,5a8.38,8.38,0,0,0,5.6-2.3Z"/>
+		<path d="M29.7,19.9c0,1.5.8,3.3,2.8,3.3a2.28,2.28,0,0,0,2.4-1.5h7.2c-1.2,3.5-4.4,6-10,6-6.9,0-9.8-4.5-9.8-9.5,0-5.6,3.9-9.4,10.1-9.4,9,0,10.2,7.4,10.1,11.1Zm5.4-3.6a2.74,2.74,0,0,0-2.6-3c-1.7,0-2.6,1.6-2.7,3Z"/>
+		<path d="M44.5,9.6h7.8v2.3a6.14,6.14,0,0,1,5.5-2.8v7a3.45,3.45,0,0,0-1.8-.5c-2.3,0-3.5,2.1-3.5,4.4v6.9h-8Z"/>
+		<path d="M65.7,19.9c0,1.5.8,3.3,2.8,3.3a2.28,2.28,0,0,0,2.4-1.5h7.2c-1.2,3.5-4.4,6-10,6-6.9,0-9.8-4.5-9.8-9.5,0-5.6,3.9-9.4,10.1-9.4,9,0,10.2,7.4,10.1,11.1Zm5.4-3.6a2.74,2.74,0,0,0-2.6-3c-1.7,0-2.6,1.6-2.7,3Z"/>
+		<path d="M81.3,21.2a7.49,7.49,0,0,0,4.1,1.4c1.8,0,1.8-.9,1.8-1,0-.6-.3-1.1-1.9-1.4-3.5-.6-5.5-1.9-5.5-5.2s2.4-6.2,7.9-6.2a14.77,14.77,0,0,1,6.8,1.6l-1.9,4a6.72,6.72,0,0,0-3.5-1.1c-1.8,0-1.9,1-1.9,1.3,0,1.2,1.5,1.3,2.9,1.5,4.1.6,4.7,3.2,4.7,5.3,0,1.3-.3,6.3-8.4,6.3a11.78,11.78,0,0,1-7-1.8Z"/>
+		<path d="M101.1,0a4.33,4.33,0,0,1,4.5,4,4.53,4.53,0,0,1-9,0A4.27,4.27,0,0,1,101.1,0Zm4,9.6V27H97V9.6Z"/>
+		<path d="M108.7,15.6h-2.3v-6h2.3V4.3h8.1V9.6h3v6h-3V26.9h-8.1Z"/>
+		<path d="M61.4,39.2a1.08,1.08,0,0,0-1-.8s-.7,0-.7.6.4.7,1.2,1a7,7,0,0,1,1.7.9,2.28,2.28,0,0,1,1,2,3,3,0,0,1-3.2,3,3.14,3.14,0,0,1-3-2.2l1.7-.8A1.43,1.43,0,0,0,60.5,44a.94.94,0,0,0,1-1c0-.5-.2-.8-.9-1.1a9.15,9.15,0,0,1-1.7-.9,1.87,1.87,0,0,1-1-1.9,2.49,2.49,0,0,1,2.7-2.6,2.6,2.6,0,0,1,2.5,1.7Z"/>
+		<path d="M65.4,31h2v6.6a3.31,3.31,0,0,1,2.4-1,2.85,2.85,0,0,1,2.6,1.2,3.88,3.88,0,0,1,.6,2.4v5.4H71V40.4a2,2,0,0,0-.4-1.5,1.35,1.35,0,0,0-1.2-.5,1.61,1.61,0,0,0-1.5.8,4,4,0,0,0-.4,2.2v4.2h-2V31Z"/>
+		<path d="M84.3,41.2a4.49,4.49,0,0,1-4.7,4.6,4.55,4.55,0,0,1-4.7-4.6,4.7,4.7,0,0,1,9.4,0Zm-2.1,0a2.61,2.61,0,1,0-5.2,0,2.61,2.61,0,1,0,5.2,0Z"/>
+		<path d="M88.3,37.8A3.45,3.45,0,0,1,91,36.6a4.27,4.27,0,0,1,4.2,4.6A4.48,4.48,0,0,1,91,45.9a3.67,3.67,0,0,1-2.7-1.3v5.2h-2v-13h2Zm-.1,3.4a2.47,2.47,0,1,0,4.9,0,2.47,2.47,0,1,0-4.9,0Z"/>
+		<path d="M98.6,43.2a1.3,1.3,0,1,1-1.3,1.3A1.32,1.32,0,0,1,98.6,43.2Z"/>
+		<path d="M102.4,36.8h2v.8a2.65,2.65,0,0,1,2.1-1,3.32,3.32,0,0,1,1.6.5l-.9,1.8a1.86,1.86,0,0,0-1.1-.4,1.51,1.51,0,0,0-1.3.7,3.66,3.66,0,0,0-.4,1.8v4.6h-2Z"/>
+		<path d="M111.3,36.8v5a2.4,2.4,0,0,0,.4,1.6,1.49,1.49,0,0,0,1.3.6,1.38,1.38,0,0,0,1.3-.6,2.28,2.28,0,0,0,.4-1.6v-5h2v5.1a4,4,0,0,1-.9,2.9,3.81,3.81,0,0,1-2.9,1.1,4,4,0,0,1-2.8-1.1,3.52,3.52,0,0,1-.9-2.9V36.8Z"/>
+	</svg></div>
+        <div class="location">
+          <h2>Магазин в Подольске</h2>
+          <p>36-й км трассы М-2 «Крым», рынок «Покров», павильон 7-15</p>
+          <p>Ежедневно с 08:00 до 19:00</p>
+        </div>
+        <div class="contact-links">
+          <a href="tel:+74955405640">+7 (495) 540-56-40</a>
+          <a href="mailto:podolsk@ceresitshop.ru">podolsk@ceresitshop.ru</a>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>© Ceresit Shop</span>
+        <button data-doc="privacy">Политика конфиденциальности</button>
+      </div>
+    </div>
+  </footer>
+  <dialog id="detail" aria-labelledby="detail-name"><button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><div class="sheet"><div id="detail-content"></div></div></dialog>
+  <dialog id="calculator" aria-labelledby="calc-title"><button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><div class="sheet"><h2 id="calc-title">Расход и стоимость</h2>
+    <div id="calc-product"></div>
+    <form id="calc-form" novalidate>
+      <div class="area-row">
+        <label for="area">Площадь стен, м²</label>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Уменьшить площадь"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <input id="area" type="text" inputmode="decimal" maxlength="9" value="24" required autocomplete="off" aria-describedby="area-error">
+          <button type="button" data-step="1" aria-label="Увеличить площадь"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+      <p id="area-error" class="error" role="alert" hidden></p>
+      <div id="layer-field">
+        <span>Слои краски</span>
+        <div class="switch" role="group" aria-label="Слои краски">
+          <button type="button" data-layers="1">1</button>
+          <button type="button" data-layers="2">2</button>
+          <button type="button" data-layers="3">3</button>
+        </div>
+      </div>
+    </form>
+    <div id="output" aria-live="polite"></div>
+    <p class="muted" id="rate"></p>
+    <button class="primary wide" id="want">Сохранить расчёт</button></div></dialog>
+  <dialog id="saved" aria-labelledby="saved-title"><button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><div class="sheet"><h2 id="saved-title">Моя подборка</h2>
+    <div id="saved-items"></div>
+    <div id="export"><button class="primary wide" data-request>Обсудить подборку</button>
+      <div class="actions"><button class="secondary" id="copy">Скопировать</button><a class="secondary" id="download" download="Ceresit Shop — подборка.txt">Скачать</a></div>
+      <p role="status" id="status"></p><textarea id="draft" aria-label="Подборка" readonly hidden></textarea>
+    </div></div></dialog>
+  <dialog id="request" aria-labelledby="request-title">
+    <button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="sheet">
+      <h2 id="request-title">Связаться с магазином</h2>
+      <div id="request-contact" hidden>
+        <p>Свяжитесь с магазином в Подольске. Подборку можно приложить к письму.</p>
+        <div class="actions">
+          <a class="primary" id="request-email" href="mailto:podolsk@ceresitshop.ru">Подготовить письмо</a>
+          <a class="secondary" href="tel:+74955405640">Позвонить</a>
+        </div>
+        <p class="muted">+7 (495) 540-56-40 · ежедневно с 08:00 до 19:00</p>
+      </div>
+      <form id="request-form" novalidate>
+        <div id="request-products"></div>
+        <label>Ваше имя<input name="name" required autocomplete="given-name" maxlength="60" placeholder="Как к вам обращаться" aria-describedby="name-error"></label>
+        <p class="error" id="name-error" hidden></p>
+        <label>Телефон<input name="phone" type="tel" inputmode="tel" required autocomplete="tel" maxlength="21" placeholder="+7 (___) ___-__-__" aria-describedby="phone-error"></label>
+        <p class="error" id="phone-error" hidden></p>
+        <label>Комментарий<textarea name="comment" rows="2" maxlength="500" placeholder="Что хотите уточнить?"></textarea></label>
+        <div class="agreements">
+          <div><input id="privacy-check" type="checkbox" name="privacy" required aria-describedby="agreements-error" aria-labelledby="privacy-line"><span id="privacy-line"><label for="privacy-check">Я ознакомился с </label><button type="button" data-doc="privacy">политикой конфиденциальности</button></span></div>
+          <div><input id="consent-check" type="checkbox" name="consent" required aria-describedby="agreements-error" aria-labelledby="consent-line"><span id="consent-line"><label for="consent-check">Я согласен на обработку данных. </label><button type="button" data-doc="consent">Текст согласия</button></span></div>
+        </div>
+        <p class="error" id="agreements-error" hidden></p>
+        <button class="primary" type="submit">Отправить заявку</button>
+        <p class="muted local-only">Тестовый режим. Заявка сохранится только на этом компьютере.</p>
+      </form>
+      <p id="request-status" role="status"></p>
+    </div>
+  </dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title"><button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="sheet policy">
+      <h2 id="privacy-title">Политика конфиденциальности</h2>
+      <p>Для примерки покрытия, расчёта и сохранения подборки регистрация не нужна. Подборка остаётся в открытой вкладке до перезагрузки.</p>
+      <p>Кнопка «Подготовить письмо» откроет черновик в вашем почтовом приложении. Вы сами решаете, что в него добавить и когда отправить.</p>
+      <p>Сайт размещён на GitHub Pages. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">Как GitHub обрабатывает данные посетителей</a>.</p>
+    </div>
+  </dialog>
+  <dialog id="consent" aria-labelledby="consent-title"><button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="sheet policy">
+      <h2 id="consent-title">Согласие на обработку персональных данных</h2>
+      <p>Я разрешаю магазину Ceresit Shop в Подольске обработать мои имя, телефон, комментарий, подборку покрытий и расчёты для ответа на заявку и консультации по выбору, колеровке и доставке материалов.</p>
+      <p>Разрешаю сбор, запись, хранение, уточнение, использование и удаление этих данных с применением средств автоматизации и без них. Согласие действует до завершения консультации или моего отзыва.</p>
+      <p>Я могу отозвать согласие, написав на <a href="mailto:podolsk@ceresitshop.ru">podolsk@ceresitshop.ru</a>. Для связи с магазином по телефону — <a href="tel:+74955405640">+7 (495) 540-56-40</a>.</p>
+      <p class="local-only">В тестовом режиме заявка хранится локально и не передаётся в магазин.</p>
+    </div>
+  </dialog>
+</body>
+</html>
+
+
+
+
+
+
+
+
